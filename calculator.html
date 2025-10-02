@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <link href="calculator.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="calculator">
+      <input id="screen" type="text" placeholder="0" readonly />
+      <div class="btn">
+        <button class="clear">AC</button>
+        <button class="back">DE</button>
+        <button class="operator">%</button>
+        <button class="operator">/</button>
+
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button class="operator">*</button>
+
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button class="operator">-</button>
+
+        <button>3</button>
+        <button>2</button>
+        <button>1</button>
+        <button class="operator">+</button>
+
+        <button>.</button>
+        <button>0</button>
+        <button>=</button>
+      </div>
+    </div>
+
+    <!--Script-->
+    <script>
+      let display = document.getElementById("screen");
+      let buttons = document.querySelectorAll("button");
+      let x = "";
+      let y = "";
+      let operator = "";
+      let result = "";
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          let value = e.target.innerHTML;
+          if (value === "AC") {
+            x = "";
+            y = "";
+            operator = "";
+            display.value = "0";
+          } 
+          
+          else if (value === "DE") {
+            if (operator === "") {
+              x = x.slice(0, -1);
+              display.value = x;
+            } else {
+              y = y.slice(0, -1);
+              display.value = y;
+            }
+          }
+          
+          else if (["+", "-", "*", "/", "%"].includes(value)) {
+            if (x !== "") {
+              operator = value;
+              display.value = x + operator;
+            }
+          } 
+          
+          else if (value === "=") {
+            let m = parseFloat(x);
+            let n = parseFloat(y);
+
+            if (operator === "+") 
+              result = m + n;
+
+            else if (operator === "-") 
+              result = m - n;
+
+            else if (operator === "*")
+               result = m * n;
+
+            else if (operator === "/") 
+              result = n == 0 ? "Error" : m / n;
+
+            else if (operator === "%")
+               result = m % n;
+
+            display.value = result;
+            x = result.toString();
+            y = "";
+            operator = "";
+          }
+          
+          else {
+            if (operator === "") {
+              x += value;
+              display.value = x;
+            } else {
+              y += value;
+              display.value = x + operator + y;
+            }
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
